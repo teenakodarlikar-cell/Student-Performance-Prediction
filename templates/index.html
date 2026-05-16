@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Performance Prediction</h1>
+        <p>Machine Learning Project by Teena 🚀</p>
+
+        <form method="POST">
+            <input type="number" name="reading" placeholder="Enter Reading Score" required>
+            <input type="number" name="writing" placeholder="Enter Writing Score" required>
+            <button type="submit">Predict Math Score</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">
+                📊 Predicted Math Score: {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
